@@ -1,0 +1,12 @@
+name = "squares247"
+version = "0.1.0"
+defaultTargets = ["All247"]
+
+[[lean_lib]]
+name = "All247"
+roots = ["CoreH247", "PrefixH247", "EnergyH247", "RichH247", "BoundH247", "SieveH247", "DensityH247", "SquaresH247", "MainH247", "PacketsH247", "WordsH247", "StatementH247", "MomentI247", "ApproxI247", "BalanceI247", "ResidueI247", "CubicI247", "ScaleI247", "FamilyI247", "CodeI247", "DensityI247", "StatementI247", "TestI247", "MomentJ247", "ApproxJ247", "BalanceJ247", "RadixJ247", "ModJ247", "SplitJ247", "LocalJ247", "TransJ247", "FamilyJ247", "RichJ247", "CodeJ247", "DensityJ247", "CountJ247", "StatementJ247", "BoundaryJ247", "AvoidJ247", "GridJ247", "ThinSplitJ247", "ThinLocalJ247", "ThinTransJ247", "Graph247", "CoreK247", "BlocksF247", "Fusion247", "RoomK247", "StatementK247", "All247"]
+
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "v4.37.0"

@@ -1,0 +1,205 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,xcolor,microtype}
+\definecolor{navy}{HTML}{153452}
+\definecolor{teal}{HTML}{086556}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareMathSizes{10}{10}{7}{7}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\linespread{1.13}
+\setlength{\parskip}{8pt}
+\setlength{\emergencystretch}{14pt}
+\raggedbottom
+\newcommand{\sect}[1]{{\Large\bfseries\color{navy}#1\par}\vspace{2pt}}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\st}[1]{{\small\sffamily\color{teal}#1\par}}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\val}{\xi}
+\newcommand{\paths}{\{0,1\}^{\N}}
+\newcommand{\id}[1]{\texttt{\small #1}}
+\begin{document}
+{\fontsize{22}{26}\selectfont\bfseries\color{navy} Square subseries with free digit blocks\\
+and algebraically independent values\par}
+\vspace{4pt}
+\st{David Díaz Merino \quad / \quad 22 December 2026 \quad / \quad AI-assisted research draft}
+\lead{Abstract}Can one prescribe long runs of digits after selected squares while keeping a transcendence guarantee? We construct a set of squares with a sequence of mandatory positions. Every binary sum obtained by keeping these positions, deleting any other allowed squares and filling the prescribed blocks arbitrarily is transcendental. A common core also supports continuum many choices which remain algebraically independent after all block assignments in each fixed integer base. A separate pair-sum argument excludes quadratic relations for a larger class.
+
+Write \(A(X)=|A\cap[0,X]|\) for a set of positive integers, and put
+\[
+  \val_b(A)=\sum_{a\in A} b^{-a},\qquad \val(A)=\val_2(A),\qquad \mathcal X=\paths.
+\]
+\lead{Theorem 1}There are sets \(C\subseteq Q\) of positive squares, marks \(s_k\in C\) for \(k\ge0\), and sets \(C\subseteq U_x\subseteq Q\) for \(x\in\mathcal X\), with the following properties.
+\begin{enumerate}
+\item The intervals \(I_k=(s_k,s_k+k]\) are disjoint, ordered and contain no squares. Their union \(G\) satisfies \(G(X)=o(\sqrt X)\).
+\item For arbitrarily large integers \(R\), all \(i^2\) with \(R\le i\le R^2\) belong to \(C\). For each integer \(e\ge1\), eventually \(X^e\le X C(X)^{2e}\).
+\item For every \(A\) with \(\{s_k:k\ge0\}\subseteq A\subseteq Q\cup G\), the real \(\val(A)\) is transcendental over \(\Q\).
+\item For every assignment \(x\mapsto V_x\subseteq G\) and every integer \(b\ge2\), the family
+\[
+               \big(\val_b(U_x\cup V_x)\big)_{x\in\mathcal X}
+\]
+is algebraically independent over \(\Q\).
+\end{enumerate}
+\lead{Consequences}Every support in (3) has \(A(X)\le\sqrt X+o(\sqrt X)\), so its increasing enumeration satisfies \(n_j/j\to\infty\). If it contains \(C\), then \(A(X)=X^{1/2+o(1)}\) and \(\limsup A(X)/\sqrt X=1\), taking \(X=R^4\). Part (4) fixes one base in each polynomial test. Deleting down to the same marks on two paths shows why (3) cannot preserve independence under unrestricted deletions.
+\newpage
+\sect{1. A finite identity for binary carries}
+\lead{The starting point}Erdős problem 247 asks for transcendence of \(\sum_j2^{-n_j}\) for every strictly increasing sequence of integers with \(\limsup n_j/j=\infty\). We treat a family of positive instances. We first prove the analytic identity needed for Theorem 1(3), then construct its arithmetic hypotheses. Section 5 gives a separate cubic example and Section 6 treats arbitrary square subseries in degree two.
+
+\lead{Lemma 2}Fix integers \(t\ge W\ge0\), \(L>W\), \(d\ge1\) and put \(N=t+L+2\). For \(0\le j\le d\) let \(r_j(s)\) count ordered \(j\)-tuples from \(S=A\cap[0,N]\) with sum \(s\), allowing repetitions. The empty tuple sums to zero. Suppose every such sum lies in
+\[
+ [0,t-L]\quad\text{or}\quad [t-W,t]\quad\text{or}\quad [t+L,\infty).
+\]
+For \(P(X)=\sum_{j=0}^d c_jX^j\in\Z[X]\), set
+\[
+ H_j=\sum_{s=t-W}^t 2^{t-s}r_j(s),\qquad
+ B(P)=\sum_{j=0}^d |c_j|\big(1+j2^{\max(j-1,0)}\big).
+\]
+If \(P(\val(A))=0\) and \(B(P)(N+1)^d2^W<2^L\), then \(\sum_j c_j H_j=0\).
+
+\lead{Proof}Write \(z=\val(S)\). In \(2^t z^j\) the first region contributes a multiple of \(2^L\), the middle region contributes \(H_j\), and each remaining tuple contributes at most \(2^{-L}\). The number of tuples is at most \((N+1)^d\). Since \(0\le\val(A)-z\le2^{-N}\), the difference of powers bound on \([0,2]\) gives integers \(Z_j\) with
+\[
+ |2^t\val(A)^j-2^L Z_j-H_j|\le
+ (1+j2^{\max(j-1,0)})(N+1)^d 2^{-L}.
+\]
+Thus the integer \(\sum_j c_j(2^L Z_j+H_j)\) has absolute value less than one and vanishes. The signed sum of the \(H_j\) is divisible by \(2^L\), and its absolute value is at most \(B(P)(N+1)^d2^W<2^L\). This proves the identity. \hfill\(\square\)
+
+\lead{Application}If \(c_d\ne0\), a positive \(H_d\) and zero lower weights contradict the identity. For example, when a mark \(m\) occurs with its next digit \(m+1\), the four ordered pairs from these two positions contribute \(4+2+2+1=9\) at \(t=2m+2\). Counting only the pair at \(t\) loses the contributions carried from its left. The estimates above allow any multiplicities in the middle interval.
+\newpage
+\sect{2. Producing the gaps in every degree}
+\lead{One stage}Fix an integer \(n\ge64\), put \(p=n+1\), \(W=n^2\), and take the least integer \(v\ge n^6\) with
+\[
+ v\equiv1\pmod p,\qquad n v^{(6n^n+1)n}2^{n^2}<2^v .
+\]
+Exponential growth dominates the fixed power along this progression. Define
+\[
+ u_i=v^{n^i}\ (0\le i\le n),\qquad D=u_n,\qquad F=D^6,\qquad
+ m=\left(\frac{D^2-1}{p}\right)^2 .
+\]
+The quotient is integral. Each \(u_i\) divides \(D\), so \(p^2m\equiv1\pmod{u_i^2}\). Also \(D<\sqrt m<D^2\), giving \(v<m\) and \(nm+W+v+2\le F\) since \(D\ge v\ge n^6\). Let \(B\subseteq[0,F]\) consist of the integers passing all but at most one test
+\[
+                     x\bmod u_i^2\le u_i,\qquad 0\le i\le n.
+\]
+Remainders are least nonnegative. Every \(x\in[0,v]\) passes all the tests. Require \(m\in A\) and \(A\cap[0,F]\subseteq B\cup[m,m+n]\).
+
+\lead{Common modulus}For a sum \(s\) of at most \(n\) members of \(B\), and \(1\le r\le n\),
+\[
+                         |s-rm|\ge 2v. \tag{1}
+\]
+There are \(n+1\) tests, so at least one is passed by every summand. With \(u=u_i\) for that test, their remainders sum to \(0\le T\le nu\) and \(s\equiv T\pmod{u^2}\). If (1) fails, write \(s+a=rm+b\) with \(0\le a,b<2v\). Then
+\[
+                 p^2(T+a)\equiv r+p^2b\pmod{u^2}.
+\]
+Both sides are below \(u^2\), since \(n+(n+1)^2(n+2)u<u^2\) for \(u\ge n^6\). Equality forces \(p^2\mid r\), a contradiction.
+
+\lead{Separation}Take \(1\le d\le n\), \(t=dm+W\), \(L=v\). In a tuple of length \(j\le d\), let \(c\) entries lie in the band \([m,m+n]\). Its sum has form \(s+cm+e\), with \(0\le e\le W\) and \(s\) from the background. If \(c<d\), apply (1) with \(r=d-c\). Since \(W<v\), the sum lies outside \((t-L,t+L)\). Otherwise \(j=c=d\) and the sum lies in the middle interval. The repeated mark gives \(H_d>0\). As \(N\le F\) and \(F+1\le v^{6n^n+1}\), Lemma 2 excludes every degree-\(d\) relation with \(B(P)<n\).
+\newpage
+\sect{3. One schedule and a large common core}
+\lead{The schedule}Start at \(n_0=64\) and set \(n_{k+1}=F(n_k)+1\). Use subscripts \(k\) on the stage parameters when needed. Let \(Q\) consist of all positive squares that pass every stage rule whose cutoff includes them. At stage \(k\) the effective restrictions are contained in \((v_k,F_k]\), disjoint across stages. Thus \(s_k=m_k\) is retained, and its next \(k\) positions all pass every rule since \(k\le n_k\). They precede the next square because \(\sqrt{s_k}>v_k\ge(k+1)^3\). If \(j\) is the last index with \(s_j\le X\), then
+\[
+             G(X)\le (j+1)^2,\qquad \sqrt X\ge(j+1)^3.
+\]
+Every support in Theorem 1(3) meets every stage hypothesis. For any proposed nonzero integral relation of positive degree take a stage with \(n>\max(d,B(P))\). Section 2 yields a contradiction. Clearing denominators proves (3).
+
+\lead{A reserve for independent choices}Take the infinite union
+\[
+ H=Q\cap\{x:x\text{ is odd}\}\cap\bigcup_{k\ge0}[n_k,16n_k^2],
+ \qquad C=Q\setminus H.
+\]
+At any stage \(n=n_k\), every square in \([n,v]\) is admissible. In particular the \(n\) odd roots \(2n+1,2n+3,\ldots,4n-1\) give \(H(16n^2)\ge n\). Since \(G(16n^2)=o(n)\), for every pair of integers \(a,c\ge0\) there is an \(X\) with
+\[
+                          H(X)>aG(X)+c. \tag{2}
+\]
+All marks belong to \(C\). For \(R=5n\), the squares with roots in \([R,R^2]\) exceed \(16n^2\) and are at most \(625n^4\le v\). They lie in \(C\).
+
+\lead{Uniform growth}For fixed \(h\ge1\) and all large \(X\), take the last stage with \(u_1<X\). Its \(n\) eventually exceeds \(h\). Let \(j\) be the largest index in \([1,n]\) with \(u_j<X\). Put \(b=u_{j-1}\), so \(b^n=u_j<X\). Every positive square \((bi)^2\le X\) belongs to \(Q\). It exceeds previous cutoffs, passes tests below \(j\) by divisibility and above \(j\) by size. At every later stage only test zero could fail.
+
+Applying this with \(2h\) gives \(q=2b\) with \(q^h\le X\) for \(X\ge2^{2h}\), and all such \((qi)^2\) are even and in \(C\). Now take \(h=4e\) and \(X\ge2^{4e}\). With \(a=C(X)\ge1\), we have \(X<(q(a+1))^2\le(2qa)^2\). Since \((2q)^{2e}\le X\), raising to the power \(e\) proves \(X^e\le Xa^{2e}\).
+\newpage
+\sect{4. Independent choices for all free assignments}
+\lead{Selection lemma}For pairwise disjoint sets \(C,H,G\) satisfying (2), we can choose \(T_x\subseteq H\) such that \(U_x=C\cup T_x\) satisfies Theorem 1(4). We give the argument from the earlier thin-bases construction [5] with the precise counting condition used here.
+
+\lead{Local graphs}Consider a shortest dependent subtuple \(z=(z_0,\dots,z_r)\) of a finite dependent tuple. Its tail is independent. A nonzero rational polynomial relation remains a nonzero polynomial in its first variable after specializing the tail. Choose \(P\) of least such degree. Then \(\partial_0P(z)\ne0\) by differentiation in characteristic zero. It follows that for some integer \(L=k+1\ge1\), every zero \(y\) of \(P\) within sup distance \(1/L\) of \(z\) satisfies
+\[
+  |y_0-z_0|\le L\delta\quad\text{if}\quad |y_i-z_i|\le\delta\ (1\le i\le r),\quad\delta\ge0.
+\]
+Indeed \(|P(t,z_1,\dots,z_r)|\ge c|t-z_0|\) near the simple root, while at \(t=y_0\) it is at most \(C'\delta\) by bounded partial derivatives on a box. Call any zero satisfying this local bound a \((P,k)\)-point.
+
+\lead{One stage of selection}Enumerate all choices of base \(b\ge2\), arity \(r+1\), rational polynomial \(P\), integer \(k\ge0\) and finite binary word \(w\). Assign each choice a fresh interval \([m,N]\) beyond all earlier intervals with \(m\ge\max(k+3,|w|)\). By (2) we can take a set
+\[
+  S\subseteq H\cap[m,N-k-3],\qquad |S|>(r+1)(m+G(N))
+\]
+with spacing at least three. Indeed deleting the ends costs at most \(m+k+3\) points and greedy spacing loses at most a factor of three.
+
+Give all paths beginning with \(w\) the same new subset of \(S\) and the other paths none. Outside \(S\) the reserve is unused in this interval. Suppose every subset permits a \((P,k)\)-point where only the first path begins with \(w\), allowing arbitrary free digits and arbitrary completions outside the interval. Record positions \(1,\ldots,m-1\) and all free bits through \(N\) per coordinate for one witness per subset. Even in base \(b\) each recorded digit is binary, so there are at most \(2^{(r+1)(m+G(N))}\) records, fewer than the subsets.
+
+Two witnesses with equal records first differ in their selected subsets at some \(i\). All coordinates are within \(1/L\) by the tail bound. The other coordinates agree through \(N\), so their differences are at most \(\delta=1/(4b^{i+k})\). In coordinate zero the next two digits after \(i\) agree. Hence \(3/(4b^i)\le |y_0-z_0|\le L\delta\le1/(4b^i)\), impossible. Choose a successful subset at every stage. A prefix separates the first of any finite tuple of distinct paths from all others, excluding every shortest dependence. This proves (4).
+\newpage
+\sect{5. A separate construction for cubic relations}
+\lead{Theorem 3}There is another set \(Q_3\) of positive squares containing all squares with roots in \([R,R^2]\) for arbitrarily large \(R\), and disjoint nonsquare intervals of lengths \(1,2,\ldots\) with union \(G_3\) satisfying \(G_3(X)=o(\sqrt X)\), such that
+\[
+ 1,\ \val(A),\ \val(A)^2,\ \val(A)^3
+ \quad\text{are linearly independent over }\Q
+\]
+whenever \(Q_3\subseteq A\subseteq Q_3\cup G_3\). This simpler construction illustrates the role of the modulus with just one coefficient in the middle interval.
+
+\lead{A local test}Take \(0<L\le M\), \(m\equiv M\pmod{4M}\), \(3U+L\le3m=t\). Require \(m\in A\). Through \(N=t+L+2\) admit only positions \(x\) of either type
+\[
+ \begin{array}{ll}
+ x\le U,& |(x\bmod 4M)-M|\ge L,\\
+ x+2U+L\le3m,& x\equiv M\pmod{4M}.
+ \end{array}
+\]
+Pad shorter tuples with zeros of the first type. At most one entry of the second type puts a triple sum at most \(t-L\). With two, a sum within distance less than \(L\) of \(t\) forces the remaining residue within distance less than \(L\) of \(M\), impossible since \(L\le M\). With three, the residue is \(t\bmod 4M\), so only \(t\) is possible in the open interval. Padding prevents shorter tuples from hitting \(t\). Three copies of \(m\) do hit it.
+
+\lead{Iteration}For \(n\ge16\) use
+\[
+ M=64n^2,\quad U=M^2,\quad L=16n,\quad m=M9^n=(8n3^n)^2.
+\]
+Then \(m\ge3U+L\) and \(N+1\le 2^{5n}\) by \(256n^2\le2^n\) and \(9^n\le 2^{4n}\). Thus \(2^L/(N+1)^3\ge2^n\). Start at \(n=16\), write \(R=N+2\), and take the next \(n\) equal to \(R^4\). Every \(x\le n\) passes the first test, so the effective restrictions are disjoint. Take all admissible positive squares and the next \(k\) slots after \(R^2\) at stage \(k\), indexed from zero. These slots precede the next square and lie in the unrestricted region \((N,R^4]\). As \(R\ge(k+1)^3\), the estimate in Section 3 applies. Lemma 2 with \(W=0\) excludes a cubic relation. Multiply any lower degree relation by a power of its variable to reach degree three.
+
+\lead{A broken test}For \(M=256,U=1024,L=64,m=20736\), the filtered squares give 13 ordered hits at \(t\). Adding \(m+1\) preserves the 13 hits but changes the rounded scaled cube modulo \(2^{64}\) from 13 to 15. The adjacent terms matter.
+\newpage
+\sect{6. A quadratic result for arbitrary deletions}
+\lead{Theorem 4}Let \(A\) be infinite, \(S_N=A\cap[0,N]\), \(r_N=|S_N|\), \(h_N=|S_N+S_N|\). If \(r_N^2=O(N)\) and \(h_N=o(N)\) along the same unbounded sequence, then \(1,\val(A),\val(A)^2\) are linearly independent over \(\Q\). In particular this holds whenever the number of nonsquares in \(S_N\) is \(o(\sqrt N)\).
+
+\lead{Proof}A relation yields \(P(x)=ax^2+bx+c=0\) at \(x=\val(A)\), with integral coefficients and \(a>0\), by squaring a linear relation if necessary. Write \(z_n=\val(S_n)\) and choose \(2^k>4a+|b|\). If \(t\ge n\) and \(A\) misses \((n,t+k+2]\), the geometric tail gives \(2^t|P(z_n)|<1\). Since \(z_n<x\) and \(z_n\to x\), eventually \(P(z_n)\ne0\). Taking \(t=2n\) and using integrality of \(2^{2n}P(z_n)\), we see that \(A\) meets \((n,2n+k+2]\) for every \(n\ge B\), for some \(B\).
+
+Call a cut \(n\) good if such a missed interval exists with \(t>n\) in \(S_n+S_n\). Put
+\[
+ E_N(n)=\sum_{i,j\in S_N,\ i+j>n}2^{n-i-j}.
+\]
+Each pair contributes at most one over all cuts. At a good cut, \(2^nP(z_n)=I+aE_n(n)\) for an integer \(I\) and \(|I+aE_n(n)|<2^{n-t}\le E_n(n)\). Hence \(I\le-1\) and \(1\le2aE_n(n)\). At most \(Lh_N\) cuts below \(N\) have a pair sum from \(S_N\) in \((n,n+L]\). At each remaining good cut \(E_N(n+L)\ge2^LE_n(n)\), giving at most \(2a r_N^2/2^L\) such cuts.
+
+Fix \(s\in A\). For \(N>s\) let \(m\) be the last element below \(N\). If \(g=N-m\ge4(B+k+4)\), take \(q=\lfloor g/4\rfloor\) and \(j\in A\cap(q,2q+k+2]\). Then \(m+j+k+2<N\) and \(j\le m\) by maximality. All \(q\) cuts from \(m\) through \(m+q-1\) are good with \(t=m+j\). Iterating back to \(s\), charging at most \(4(B+k+4)\) per element for short gaps or remainders, and using \(r_N\le h_N\), gives
+\[
+ N\le C+(C+4L)h_N+8a r_N^2/2^L,\qquad C=s+4(B+k+4).
+\]
+Choose fixed \(L\) so the last term is at most \(N/2\) along the sequence. Division by \(N\) gives a contradiction. For \(e_N=o(\sqrt N)\) nonsquares, \(r_N\le\sqrt N+e_N\), and \(h_N\) is at most the count of sums of two squares through \(2N\) plus \(e_Nr_N\). The former is \(o(N)\) by Landau's theorem. The Lean proof uses only a subsequence and proves the needed estimate directly.
+\newpage
+\sect{7. Scope, antecedents and verification}
+\lead{What the gaps explain}With all positive squares present, every interval \((t,t+8]\) contains a sum of three members. Indeed it contains an integer congruent to \(3\bmod 8\), represented by three squares by Gauss--Legendre, necessarily all odd. Thus the right gap of Section 2 fails for \(L>8\). The formal boundary lemma takes this classical representation as a hypothesis. The positive results do not depend on it. Theorem 4 leaves higher degrees for arbitrary square deletions unresolved.
+
+\lead{Related work}The lower bound of order \(X^{1/d}\) for the binary weight of algebraic irrationals of degree \(d\) [2] is compatible with the main examples for \(d\ge3\). The first counting hypothesis of [3, Theorem 2.1] requires subpower growth, whereas the supports containing \(C\) have counting exponent \(1/2\). These comparisons do not settle priority.
+
+The analytic step has a direct antecedent in the nested gaps principle of Ghidelli [4, Theorem 3.3], following Bradshaw. In its notation take \(S(z)=\sum_{a\in A}z^a\), \(f=S^d\), \(g=\sum_{j<d}c_jS^j\), with \(c_d\ne0\). Under a relation \(g(1/2)=-c_df(1/2)\ne0\). Set
+\[
+ n'=n_1=t-L+1,\quad n_2=t+1,\quad K_1=K_2=L-W-1,\quad K'=2L-1.
+\]
+At large stages the two gaps of \(f\) lie inside the gap of \(g\), with a positive intervening contribution. The coefficients at \(s\) are \(O_P((s+1)^d)\), so the weighted tail norms are \(O_P((N+1)^d)\). The ratio \(2^{L-W-1}/(N+1)^d\) tends to infinity by Section 2. This gives another route to (3). Lemma 2 supplies a direct formal proof.
+
+\lead{Verification}Theorem 1 is expanded in \id{StatementK247.lean}. The other statement files I, H and J give Theorem 3, the square case of Theorem 4 and the deletion result respectively. See \id{BoundH247.lean} for the general hypothesis and \id{MainH247.lean} for its application. The repository includes reproducible tests and the local replay log. AI assistance included OpenAI Codex for proofs, code and exposition, and Claude Opus for critique. This draft carries no claim of priority or independent human review.
+
+{\small
+[1] Google DeepMind, \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/247.lean}{Formal Conjectures, Erdős problem 247}.
+
+[2] D. Bailey, J. Borwein, R. Crandall and C. Pomerance, \href{https://www.numdam.org/item/JTNB_2004__16_3_487_0.pdf}{On the binary expansions of algebraic numbers}, J. Théor. Nombres Bordeaux 16 (2004), Theorem 7.1.
+
+[3] H. Kaneko, \href{https://www.math.tsukuba.ac.jp/~kanekoha/Acta_2012.pdf}{Algebraic independence of real numbers with low density of nonzero digits}.
+
+[4] L. Ghidelli, \href{https://arxiv.org/abs/1910.05076}{Arithmetic properties of cubic and biquadratic theta series}, §3.
+
+[5] D. Díaz Merino, \href{https://github.com/DavidDiazMerino/erdos-247-lean}{Earlier Lean package for problem 247}, graph selection and fusion.\par}
+\end{document}

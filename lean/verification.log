@@ -1,0 +1,196 @@
+Lean (version 4.37.0, aarch64-unknown-linux-gnu, commit 8ace68f13a4e75a6379035dc8cb6366221ca8c1d, Release)
+Compiling CoreH247
+'Mine247.D.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoreH247
+Compiling PrefixH247
+'Mine247.H.growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PrefixH247
+Compiling EnergyH247
+'Mine247.H.floor_energy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.extend' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.budget' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying EnergyH247
+Compiling RichH247
+'Mine247.H.cover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.danger_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RichH247
+Compiling BoundH247
+'Mine247.H.finite_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.no_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BoundH247
+Compiling SieveH247
+'Mine247.H.Sieve.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.Sieve.preserve' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SieveH247
+Compiling DensityH247
+'Mine247.H.Sieve.sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DensityH247
+Compiling SquaresH247
+'Mine247.H.squares_no_quad' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SquaresH247
+Compiling MainH247
+'Mine247.H.main' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.criterion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.not_rat' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MainH247
+Compiling PacketsH247
+'Mine247.H.tiny' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.H.digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying PacketsH247
+Compiling WordsH247
+'Mine247.H.occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying WordsH247
+Compiling StatementH247
+'sparse_square_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'sparse_sumset_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'free_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_square_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StatementH247
+Compiling MomentI247
+'Mine247.I.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MomentI247
+Compiling ApproxI247
+'Mine247.I.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ApproxI247
+Compiling BalanceI247
+'Mine247.I.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BalanceI247
+Compiling ResidueI247
+'Mine247.I.triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.pair_far' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ResidueI247
+Compiling CubicI247
+'Mine247.I.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CubicI247
+Compiling ScaleI247
+'Mine247.I.scale_windows' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ScaleI247
+Compiling FamilyI247
+'Mine247.I.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.buffer' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FamilyI247
+Compiling CodeI247
+'Mine247.I.occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.keep_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CodeI247
+Compiling DensityI247
+'Mine247.I.thick' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DensityI247
+Compiling StatementI247
+'square_subfamily_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'free_cubic_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StatementI247
+Compiling TestI247
+'Mine247.I.any_degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.I.legendre_boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TestI247
+Compiling MomentJ247
+'Mine247.J.moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying MomentJ247
+Compiling ApproxJ247
+'Mine247.J.approx' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ApproxJ247
+Compiling BalanceJ247
+'Mine247.J.balance' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BalanceJ247
+Compiling RadixJ247
+'Mine247.J.identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.max_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RadixJ247
+Compiling ModJ247
+'Mine247.J.safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ModJ247
+Compiling SplitJ247
+'Mine247.J.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying SplitJ247
+Compiling LocalJ247
+'Mine247.J.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying LocalJ247
+Compiling TransJ247
+'Mine247.J.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying TransJ247
+Compiling FamilyJ247
+'Mine247.J.family' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.pure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.thick_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying FamilyJ247
+Compiling RichJ247
+'Mine247.J.rich' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RichJ247
+Compiling CodeJ247
+'Mine247.J.occur' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.keep_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CodeJ247
+Compiling DensityJ247
+'Mine247.J.few' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying DensityJ247
+Compiling CountJ247
+'Mine247.J.lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CountJ247
+Compiling StatementJ247
+'square_subfamily_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'free_transcendental_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hereditary_transcendence' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StatementJ247
+Compiling BoundaryJ247
+'Mine247.J.boundary' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BoundaryJ247
+Compiling AvoidJ247
+'Mine247.J.Thin.many' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying AvoidJ247
+Compiling GridJ247
+'Mine247.J.Thin.chosen' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.Thin.max_cut' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying GridJ247
+Compiling ThinSplitJ247
+'Mine247.J.Thin.separate' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThinSplitJ247
+Compiling ThinLocalJ247
+'Mine247.J.Thin.success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.J.Thin.enough' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThinLocalJ247
+Compiling ThinTransJ247
+'Mine247.J.Thin.trans' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ThinTransJ247
+Compiling Graph247
+'Mine247.Graph.independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Graph247
+Compiling CoreK247
+'Mine247.D.apart' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CoreK247
+Compiling BlocksF247
+'Mine247.Graph.pigeon' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying BlocksF247
+Compiling Fusion247
+'Mine247.Graph.lemma_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying Fusion247
+Compiling RoomK247
+'Mine247.K.room' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.K.grid_core' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mine247.K.core_blocks' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying RoomK247
+Compiling StatementK247
+'independent_square_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying StatementK247
+Compiling All247
+'sparse_square_digits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_cubic' depends on axioms: [propext, Classical.choice, Quot.sound]
+'hereditary_transcendence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'universal_transcendental' depends on axioms: [propext, Classical.choice, Quot.sound]
+'independent_square_packets' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying All247
+unchanged statement accepted
+base_one rejected
+unrestricted_free_bits rejected
+reversed_spacing rejected
+arbitrary_support rejected
+OK

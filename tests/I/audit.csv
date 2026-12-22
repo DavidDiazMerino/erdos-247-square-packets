@@ -1,0 +1,13 @@
+case,ones,power,ordered_hits,other_occupied_positions,rounded_residue
+filtered,36,1,0,0,0
+filtered,36,2,0,0,0
+filtered,36,3,13,0,13
+with_bits,43,1,0,0,0
+with_bits,43,2,0,0,0
+with_bits,43,3,13,0,13
+broken,37,1,0,0,0
+broken,37,2,0,0,0
+broken,37,3,13,3,15
+all_squares,249,1,0,0,0
+all_squares,249,2,0,25,288442591594197249
+all_squares,249,3,13,105,12448308852931016849

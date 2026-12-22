@@ -1,0 +1,70 @@
+name: Rebuild the Lean proof
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          persist-credentials: false
+      - name: Check package integrity and reproduce finite tests
+        run: |
+          sha256sum --strict -c SHA256SUMS
+          test "$(ls lean/*.lean | wc -l)" -eq 50
+          test -z "$(find . -name '*.olean*' -print -quit)"
+          if grep -nE '\b(sorry|axiom|admit|native_decide|unsafe|implemented_by|extern|opaque)\b' lean/*.lean; then exit 1; fi
+          bash tests/run.sh
+      - name: Install Lean 4.37.0
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 https://github.com/leanprover/lean4/releases/download/v4.37.0/lean-4.37.0-linux.tar.zst -o lean.tar.zst
+          echo "7b808df6098591a7f3ce1d473e7a6d55043683fc9fb35242db744ce871f25a43  lean.tar.zst" | sha256sum -c -
+          tar --zstd -xf lean.tar.zst
+          rm lean.tar.zst
+          echo "$RUNNER_TEMP/lean-4.37.0-linux/bin" >> "$GITHUB_PATH"
+      - name: Fetch Mathlib cache and verify every dependency revision
+        working-directory: lean
+        shell: bash
+        run: |
+          lean --version
+          mapfile -t imports < <(awk '/^import Mathlib\./ {print $2}' *.lean | sort -u)
+          test "${#imports[@]}" -gt 0
+          lake exe cache get "${imports[@]}"
+          python3 - <<'PY'
+          import json, subprocess
+          packages = json.load(open("lake-manifest.json"))["packages"]
+          assert len(packages) == 9
+          for pkg in packages:
+              repo = ".lake/packages/" + pkg["name"]
+              rev = subprocess.check_output(["git", "-C", repo, "rev-parse", "HEAD"], text=True).strip()
+              print(pkg["name"], rev)
+              assert rev == pkg["rev"]
+          PY
+          (cd .. && sha256sum --quiet --strict -c SHA256SUMS)
+      - name: Rebuild and replay 50 modules and test the theorem statement
+        working-directory: lean
+        shell: bash
+        run: |
+          log="$RUNNER_TEMP/rebuild.log"
+          env -u LEAN_PATH bash verify.sh | tee "$log"
+          test "$(tail -n1 "$log")" = OK
+          test "$(grep -c '^replaying ' "$log")" -eq 50
+          diff -u <(ls *.lean | sed -e 's/\.lean$//' | sort) <(sed -n 's/^replaying //p' "$log" | sort)
+          for name in sparse_square_digits universal_cubic hereditary_transcendence universal_transcendental independent_square_packets; do
+            grep -Fx "'$name' depends on axioms: [propext, Classical.choice, Quot.sound]" "$log"
+          done
+          test "$(grep -c ' rejected$' "$log")" -eq 4
+          (cd .. && sha256sum --quiet --strict -c SHA256SUMS)
+          {
+            echo "All 50 modules rebuilt and replayed with leanchecker. Four modified statements rejected."
+            echo '~~~'
+            head -n1 "$log"
+            tail -n12 "$log"
+            echo '~~~'
+          } >> "$GITHUB_STEP_SUMMARY"
